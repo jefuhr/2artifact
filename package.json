@@ -1,0 +1,12 @@
+{
+	"name": "artifact",
+	"private": true,
+	"type": "module",
+	"description": "Self-hosted artifact publishing for agents: artifact.juliet.nyc",
+	"bin": {
+		"artifact": "cli/artifact.mjs"
+	},
+	"scripts": {
+		"test": "node --test test/*.test.mjs"
+	}
+}
