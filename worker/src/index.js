@@ -1,4 +1,4 @@
-// artifact.juliet.nyc — tiny artifact host on Cloudflare Workers + R2.
+// artifact — tiny artifact host on Cloudflare Workers + R2.
 // Zero dependencies. One R2 read per page view.
 //
 // R2 layout
@@ -55,7 +55,7 @@ export default {
 async function route(request, env) {
 	const url = new URL(request.url);
 	const path = url.pathname;
-	if (path === '/') return text('artifact.juliet.nyc\n');
+	if (path === '/') return text('artifact host\n');
 	if (path === '/health') return json({ ok: true });
 	if (path === '/robots.txt') return text('User-agent: *\nDisallow: /\n');
 	if (path === '/favicon.ico') {
@@ -416,7 +416,7 @@ export async function purge(env, now = Date.now()) {
 const MCP_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 
 const MCP_INSTRUCTIONS =
-	'Publishes HTML artifacts to artifact.juliet.nyc. Artifacts are deleted after 7 days (archived to the NAS). ' +
+	'Publishes HTML artifacts and returns a shareable URL. Artifacts expire after a few days (7 by default). ' +
 	'Keep artifacts small and fast: one self-contained index.html, inline CSS/JS, system fonts, inline SVG instead of raster images, ' +
 	'no frameworks, CDNs or web fonts unless essential. Aim for under 100 KB.';
 

@@ -1,21 +1,24 @@
+# Copy to wrangler.toml and replace artifact.example.com with your hostname
+# (its zone must be on the same Cloudflare account) and the bucket name.
+
 name = "artifact"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 workers_dev = false
 preview_urls = false
 
-routes = [{ pattern = "artifact.juliet.nyc", custom_domain = true }]
+routes = [{ pattern = "artifact.example.com", custom_domain = true }]
 
 [[r2_buckets]]
 binding = "BUCKET"
-bucket_name = "juliet-artifacts"
+bucket_name = "artifacts"
 
 # Hourly: delete artifacts that are past their 7 days (see purge()).
 [triggers]
 crons = ["17 * * * *"]
 
 [vars]
-PUBLIC_URL = "https://artifact.juliet.nyc"
+PUBLIC_URL = "https://artifact.example.com"
 TTL_DAYS = "7"
 
 # Secret, set once with: npx wrangler secret put PUBLISH_TOKEN

@@ -3,7 +3,7 @@
 #   scripts/smoke.sh [base-url]
 set -eu
 
-base=${1:-${ARTIFACT_URL:-https://artifact.juliet.nyc}}
+base=${1:-${ARTIFACT_URL:?set ARTIFACT_URL or pass the base URL}}
 : "${ARTIFACT_TOKEN:?set ARTIFACT_TOKEN}"
 slug="smoke-$(date +%s)"
 auth="Authorization: Bearer $ARTIFACT_TOKEN"

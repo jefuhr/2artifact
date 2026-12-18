@@ -19,11 +19,11 @@ done
 
 if [ "${1:-}" = "--archiver" ]; then
 	dir=${2:?usage: install.sh --archiver <archive dir>}
-	plist="$HOME/Library/LaunchAgents/nyc.juliet.artifact-archive.plist"
+	plist="$HOME/Library/LaunchAgents/artifact-archive.plist"
 	mkdir -p "$HOME/Library/LaunchAgents"
 	sed -e "s|__NODE__|$(command -v node)|" -e "s|__REPO__|$repo|" \
 		-e "s|__ARCHIVE_DIR__|$dir|" -e "s|__HOME__|$HOME|g" \
-		"$repo/scripts/nyc.juliet.artifact-archive.plist" > "$plist"
+		"$repo/scripts/artifact-archive.plist" > "$plist"
 	launchctl bootout "gui/$(id -u)" "$plist" 2>/dev/null || true
 	launchctl bootstrap "gui/$(id -u)" "$plist"
 	echo "archiver: every 30 min -> $dir (log: ~/Library/Logs/artifact-archive.log)"

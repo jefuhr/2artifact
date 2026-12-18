@@ -1,12 +1,12 @@
 ---
 name: artifact
-description: Publish an HTML page (report, dashboard, diagram, prototype, write-up) to artifact.juliet.nyc and get a shareable link, optionally password protected. Use when asked for an artifact, a page or link to view or share, or to publish/host/share HTML. Also read before writing a page that will be published there, since it sets the size and speed rules.
+description: Publish an HTML page (report, dashboard, diagram, prototype, write-up) to your self-hosted artifact host and get a shareable link, optionally password protected. Use when asked for an artifact, a page or link to view or share, or to publish/host/share HTML. Also read before writing a page that will be published there, since it sets the size and speed rules.
 ---
 
-# artifact.juliet.nyc
+# artifact
 
-Pages live at `https://artifact.juliet.nyc/<id>`. They are deleted 7 days after
-the last publish and archived to the NAS, so never use one as the only copy of
+Pages live at `$ARTIFACT_URL/<id>`. They expire 7 days (by default) after
+the last publish and may then be deleted, so never use one as the only copy of
 something that matters. Links are unlisted, not private: add a password for
 anything sensitive.
 
@@ -25,19 +25,19 @@ artifact list                                   # what is live
 artifact rm <id>                                # delete now
 ```
 
-Needs `ARTIFACT_TOKEN` in the environment (or `~/.config/artifact/config.json`).
+Needs `ARTIFACT_URL` and `ARTIFACT_TOKEN` in the environment (or `{"url", "token"}` in `~/.config/artifact/config.json`).
 If the token is missing, say so and stop; do not look for it elsewhere.
 
 No CLI on this machine? One request does it:
 
 ```sh
-curl -sS -X POST "https://artifact.juliet.nyc/api/artifacts?slug=q3-report" \
+curl -sS -X POST "$ARTIFACT_URL/api/artifacts?slug=q3-report" \
   -H "Authorization: Bearer $ARTIFACT_TOKEN" -H "Content-Type: text/html" \
   -H "X-Artifact-Password: hunter2" \
   --data-binary @page.html            # slug and password are optional; returns {"url": …}
 ```
 
-No shell at all? Use the MCP server at `https://artifact.juliet.nyc/mcp`
+No shell at all? Use the MCP server at `$ARTIFACT_URL/mcp`
 (tools `publish_artifact`, `list_artifacts`, `delete_artifact`).
 
 Give the user the URL, and the password if you set one. Fix `artifact publish`

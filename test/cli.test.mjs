@@ -8,7 +8,7 @@ import worker, { purge } from '../worker/src/index.js';
 import { R2Mock } from './r2mock.mjs';
 import { collectFiles, checkFiles, Client, archive } from '../cli/lib.mjs';
 
-const ORIGIN = 'https://artifact.juliet.nyc';
+const ORIGIN = 'https://artifact.example.com';
 let env, client, dir;
 
 beforeEach(async () => {

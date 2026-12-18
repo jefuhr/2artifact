@@ -5,7 +5,6 @@ import { readFile, readdir, stat, mkdir, writeFile, rename, rm, access } from 'n
 import { homedir } from 'node:os';
 import path from 'node:path';
 
-export const DEFAULT_URL = 'https://artifact.juliet.nyc';
 const IGNORED_DIRS = new Set(['node_modules', '.git']);
 
 export const BUDGET = {
@@ -108,10 +107,13 @@ export async function loadConfig(env = process.env) {
 	try {
 		file = JSON.parse(await readFile(path.join(homedir(), '.config', 'artifact', 'config.json'), 'utf8'));
 	} catch {}
-	const url = (env.ARTIFACT_URL || file.url || DEFAULT_URL).replace(/\/$/, '');
+	const url = (env.ARTIFACT_URL || file.url || '').replace(/\/$/, '');
 	const token = env.ARTIFACT_TOKEN || file.token;
 	if (!token) {
 		throw new Error('no token: set ARTIFACT_TOKEN or put {"token":"…"} in ~/.config/artifact/config.json');
+	}
+	if (!url) {
+		throw new Error('no URL: set ARTIFACT_URL or put {"url":"https://…"} in ~/.config/artifact/config.json');
 	}
 	return { url, token };
 }

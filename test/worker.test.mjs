@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import worker, { purge } from '../worker/src/index.js';
 import { R2Mock } from './r2mock.mjs';
 
-const ORIGIN = 'https://artifact.juliet.nyc';
+const ORIGIN = 'https://artifact.example.com';
 const TOKEN = 'test-token';
 const DAY = 86400000;
 let env;

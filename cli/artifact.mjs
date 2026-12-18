@@ -2,7 +2,7 @@
 import { parseArgs } from 'node:util';
 import { collectFiles, checkFiles, loadConfig, Client, archive } from './lib.mjs';
 
-const USAGE = `artifact — publish pages to artifact.juliet.nyc
+const USAGE = `artifact — publish HTML pages to your artifact host
 
   artifact publish <file.html|dir> [--slug s] [--title t] [--password p] [--ttl days] [--json]
   artifact check <file.html|dir>        size and load-speed check, publishes nothing

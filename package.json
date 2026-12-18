@@ -2,7 +2,8 @@
 	"name": "artifact",
 	"private": true,
 	"type": "module",
-	"description": "Self-hosted artifact publishing for agents: artifact.juliet.nyc",
+	"description": "Self-hosted artifact publishing for AI agents on Cloudflare Workers + R2",
+	"license": "MIT",
 	"bin": {
 		"artifact": "cli/artifact.mjs"
 	},
